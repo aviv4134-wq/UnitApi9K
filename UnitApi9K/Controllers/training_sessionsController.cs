@@ -25,9 +25,18 @@ public class training_sessionsController : ControllerBase
 
             return Ok(dog);
         }
-        catch (ExceptionDateTime ex)
+        catch (ExceptionDateTime)
         {
             return BadRequest("date time must be in the past or at prasent");
+        }
+        catch (ExseptionNotFound)
+        {
+            return BadRequest("the dog not found");
+
+        }
+        catch (ExseptionDogRetaierd)
+        {
+            return BadRequest(" the dog is retierd");
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using UnitApi9K.Dto;
+﻿using Microsoft.EntityFrameworkCore;
+using UnitApi9K.Dto;
 using UnitApi9K.excaptions;
 using UnitApi9K.Models;
 
@@ -23,6 +24,10 @@ namespace UnitApi9K
         public async Task<PostTrainningSessionRespond> CreateTraininigSessionAsync(PostTrainnigSessionReq newSessionTrainng)
         {
             if (newSessionTrainng.SessionDate > DateTime.UtcNow) throw new ExceptionDateTime();
+
+            var dog  = await _context.Dogs.FirstOrDefaultAsync(d => d.Id == newSessionTrainng.dogId);
+            if (dog == null) throw new ExseptionNotFound();
+            if (dog.Status == "Retired") throw new ExseptionDogRetaierd();
 
             bool passesd = false;
             if (newSessionTrainng.PerformanceScore >= 75) passesd = true;
