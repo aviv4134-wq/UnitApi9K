@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using UnitApi9K.Data;
+using UnitApi9K;
 
 #nullable disable
 
@@ -67,7 +67,7 @@ namespace UnitApi9K.Migrations
                     b.HasIndex("MicrochipId")
                         .IsUnique();
 
-                    b.ToTable("dogs");
+                    b.ToTable("Dogs");
                 });
 
             modelBuilder.Entity("UnitApi9K.Models.Handler", b =>
@@ -106,7 +106,7 @@ namespace UnitApi9K.Migrations
                     b.HasIndex("PersonalNumber")
                         .IsUnique();
 
-                    b.ToTable("hendlers");
+                    b.ToTable("Handlers");
                 });
 
             modelBuilder.Entity("UnitApi9K.Models.TrainingSession", b =>

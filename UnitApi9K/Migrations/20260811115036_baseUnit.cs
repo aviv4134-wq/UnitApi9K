@@ -16,7 +16,7 @@ namespace UnitApi9K.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "hendlers",
+                name: "Handlers",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -33,12 +33,12 @@ namespace UnitApi9K.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_hendlers", x => x.Id);
+                    table.PrimaryKey("PK_Handlers", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "dogs",
+                name: "Dogs",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -58,11 +58,11 @@ namespace UnitApi9K.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_dogs", x => x.Id);
+                    table.PrimaryKey("PK_Dogs", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_dogs_hendlers_HandlerId",
+                        name: "FK_Dogs_Handlers_HandlerId",
                         column: x => x.HandlerId,
-                        principalTable: "hendlers",
+                        principalTable: "Handlers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.SetNull);
                 })
@@ -88,29 +88,29 @@ namespace UnitApi9K.Migrations
                 {
                     table.PrimaryKey("PK_TrainingSessions", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_TrainingSessions_dogs_dogId",
+                        name: "FK_TrainingSessions_Dogs_dogId",
                         column: x => x.dogId,
-                        principalTable: "dogs",
+                        principalTable: "Dogs",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateIndex(
-                name: "IX_dogs_HandlerId",
-                table: "dogs",
+                name: "IX_Dogs_HandlerId",
+                table: "Dogs",
                 column: "HandlerId",
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_dogs_MicrochipId",
-                table: "dogs",
+                name: "IX_Dogs_MicrochipId",
+                table: "Dogs",
                 column: "MicrochipId",
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_hendlers_PersonalNumber",
-                table: "hendlers",
+                name: "IX_Handlers_PersonalNumber",
+                table: "Handlers",
                 column: "PersonalNumber",
                 unique: true);
 
@@ -127,10 +127,10 @@ namespace UnitApi9K.Migrations
                 name: "TrainingSessions");
 
             migrationBuilder.DropTable(
-                name: "dogs");
+                name: "Dogs");
 
             migrationBuilder.DropTable(
-                name: "hendlers");
+                name: "Handlers");
         }
     }
 }

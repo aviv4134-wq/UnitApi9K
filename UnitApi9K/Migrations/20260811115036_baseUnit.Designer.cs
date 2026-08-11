@@ -5,14 +5,14 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using UnitApi9K.Data;
+using UnitApi9K;
 
 #nullable disable
 
 namespace UnitApi9K.Migrations
 {
     [DbContext(typeof(UnitApplicationContext))]
-    [Migration("20260811073355_baseUnit")]
+    [Migration("20260811115036_baseUnit")]
     partial class baseUnit
     {
         /// <inheritdoc />
@@ -70,7 +70,7 @@ namespace UnitApi9K.Migrations
                     b.HasIndex("MicrochipId")
                         .IsUnique();
 
-                    b.ToTable("dogs");
+                    b.ToTable("Dogs");
                 });
 
             modelBuilder.Entity("UnitApi9K.Models.Handler", b =>
@@ -109,7 +109,7 @@ namespace UnitApi9K.Migrations
                     b.HasIndex("PersonalNumber")
                         .IsUnique();
 
-                    b.ToTable("hendlers");
+                    b.ToTable("Handlers");
                 });
 
             modelBuilder.Entity("UnitApi9K.Models.TrainingSession", b =>
