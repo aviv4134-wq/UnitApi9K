@@ -12,7 +12,7 @@ using UnitApi9K;
 namespace UnitApi9K.Migrations
 {
     [DbContext(typeof(UnitApplicationContext))]
-    [Migration("20260811115036_baseUnit")]
+    [Migration("20260811144219_baseUnit")]
     partial class baseUnit
     {
         /// <inheritdoc />
