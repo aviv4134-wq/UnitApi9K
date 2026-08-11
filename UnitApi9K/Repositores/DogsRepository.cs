@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Collections.Immutable;
 using UnitApi9K.Dto;
 using UnitApi9K.excaptions;
 using UnitApi9K.Models;
@@ -56,7 +57,7 @@ namespace UnitApi9K.Repositores
            return await GetDogByIdAsync(dog.Id);
         }
 
-        public async Task<IEnumerable< DogsFilterRes>> GetDogsByFilter(string? specialty, string? status)
+        public async Task<IEnumerable< DogsFilterRes>> GetDogsByFilterAsync(string? specialty, string? status)
         {
             var dogs =  _context.Dogs.AsQueryable();
             string[] specilies = ["ExplosiveDetection", "NarcoticsDetection", "Tracking", "Attack", "Search"];
@@ -100,6 +101,41 @@ namespace UnitApi9K.Repositores
             return await resoult.ToListAsync();
 
             
+        }
+
+        public async Task<IEnumerable<DogsHandelerDto>> GetDogsWithHandelerAsync()
+        {
+            var dogs = _context.Dogs.Select( d => new DogsHandelerDto
+            {
+                Id = d.Id,
+                Breed = d.Breed,
+                Name = d.Name,
+                Specialty = d.Specialty,
+                Status = d.Status,
+                
+                FullNameHandeler = d.Handler.FullName ,
+                RankHandeler = d.Handler.Rank
+            });
+
+            return await dogs.ToListAsync();
+
+        
+        }
+
+        public async Task<IEnumerable<PerformanceSummeryDogsDto>> GetPerfoemenceSummery()
+        {
+            var dogs = _context.Dogs.Select(d => new PerformanceSummeryDogsDto
+            {
+                Id = d.Id,
+                Name = d.Name,
+                Specialty = d.Specialty,
+                TrainingSessionsCount = d.TrainingSessions.Count(),
+                PerformanceScoreAvrage = d.TrainingSessions.Select(t => t.PerformanceScore).Average()
+           
+
+            });
+
+            return await dogs.ToListAsync();
         }
 
 

@@ -44,7 +44,7 @@ public class dogsController : ControllerBase
     {
         try
         {
-            return Ok(await _repo.GetDogsByFilter(specialty, status));
+            return Ok(await _repo.GetDogsByFilterAsync(specialty, status));
 
 
         }
@@ -59,4 +59,17 @@ public class dogsController : ControllerBase
         }
         
     }
+
+    [HttpGet("with-handler")]
+    public async Task<ActionResult<IEnumerable<DogsHandelerDto>>> GetDogsWithHandler()
+    {
+        return Ok(await _repo.GetDogsWithHandelerAsync());
+    }
+
+    [HttpGet("performance-summary")]
+    public async Task<ActionResult<IEnumerable<PerformanceSummeryDogsDto>>> GetPerfomenceSummery()
+    {
+        return Ok(await _repo.GetPerfoemenceSummery());
+    }
+
 }
