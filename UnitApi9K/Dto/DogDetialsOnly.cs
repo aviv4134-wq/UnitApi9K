@@ -20,6 +20,6 @@
         public string Specialty { get; set; } = string.Empty;
 
 
-        public string Status { get; set; } = "InTraining";
+        public string Status { get; set; } = string.Empty;
     }
 }
