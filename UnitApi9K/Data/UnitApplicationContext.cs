@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using UnitApi9K.Models;
 
-namespace UnitApi9K.Data
+namespace UnitApi9K
 {
     public class UnitApplicationContext : DbContext
     {
@@ -10,9 +10,9 @@ namespace UnitApi9K.Data
         {
         }
 
-        public DbSet<Handler> hendlers => Set<Handler>();
+        public DbSet<Handler> Handlers => Set<Handler>();
 
-        public DbSet<Dog> dogs => Set<Dog>();
+        public DbSet<Dog> Dogs => Set<Dog>();
 
         public DbSet<TrainingSession> TrainingSessions => Set<TrainingSession>();
 
