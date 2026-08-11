@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using UnitApi9K.Data;
+using UnitApi9K;
+using UnitApi9K.Repositores;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +10,9 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddScoped<IRepositoresDogs, DogsRepository>();
+builder.Services.AddScoped<IRepositoryTrainingSessions, TrainingSessionsRepository>();
 
 var connectionString =
     builder.Configuration.GetConnectionString("DefaultConnection");
