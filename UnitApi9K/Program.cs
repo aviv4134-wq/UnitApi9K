@@ -13,6 +13,7 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IRepositoresDogs, DogsRepository>();
 builder.Services.AddScoped<IRepositoryTrainingSessions, TrainingSessionsRepository>();
+builder.Services.AddScoped<IRepositoryHandler,RepositoryHandler>();
 
 var connectionString =
     builder.Configuration.GetConnectionString("DefaultConnection");
