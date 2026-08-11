@@ -16,27 +16,39 @@ public class training_sessionsController : ControllerBase
         _repo = repo;
     }
 
+    [HttpGet("{id}")]
+    public async Task<ActionResult<PostTrainningSessionRespond>> GetById(int id)
+    {
+        var resoult = await _repo.GetTrainingSessionById(id);
+        if (resoult == null) return NotFound();
+        return resoult;
+    }
+
+
+
+
+
     [HttpPost]
     public async Task<ActionResult<PostTrainningSessionRespond>> CreateDog(PostTrainnigSessionReq newTrainingSession)
     {
         try
         {
-            var dog = await _repo.CreateTraininigSessionAsync(newTrainingSession);
+            var trainingSession = await _repo.CreateTraininigSessionAsync(newTrainingSession);
 
-            return Ok(dog);
+            return CreatedAtAction(nameof(GetById), new { id = trainingSession.Id }, trainingSession);
         }
         catch (ExceptionDateTime)
         {
-            return BadRequest("date time must be in the past or at prasent");
+            return BadRequest("error date time must be in the past or at prasent");
         }
         catch (ExseptionNotFound)
         {
-            return BadRequest("the dog not found");
+            return BadRequest("error the dog not found");
 
         }
         catch (ExseptionDogRetaierd)
         {
-            return BadRequest(" the dog is retierd");
+            return BadRequest("error the dog is retierd");
         }
     }
 
@@ -44,5 +56,14 @@ public class training_sessionsController : ControllerBase
     public async Task<ActionResult<TrainingSessionDetailsDto>> GetTrainingSessionsDeitails()
     {
         return Ok(await _repo.GetTrainingSessionDetailsAsync());
+    }
+
+    [HttpGet("paged")]
+    public  async Task<ActionResult<TrainingPagesDto>> GetPageTrainings([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
+    {
+        if (page < 1) return BadRequest();
+        if (pageSize < 5 || pageSize > 50) return BadRequest();
+
+        return Ok(await _repo.GetPageAsync(page,pageSize));
     }
 }

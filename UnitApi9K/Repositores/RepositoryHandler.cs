@@ -14,13 +14,6 @@ namespace UnitApi9K.Repositores
 
 
 
-
-
-
-
-
-
-
         public async Task<bool> DeleteHandler(int id)
         {
             var handler = await _context.Handlers.FirstOrDefaultAsync(h => h.Id == id);

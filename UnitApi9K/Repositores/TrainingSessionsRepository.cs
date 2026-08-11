@@ -14,7 +14,26 @@ namespace UnitApi9K
             _context = context;
         }
 
+        public async Task<PostTrainningSessionRespond?> GetTrainingSessionById(int trainingSessionid)
+        {
+            var trainingSession = await _context.TrainingSessions.FirstOrDefaultAsync(t => t.Id == trainingSessionid);
+            if (trainingSession == null) return null;
 
+            var resoult = new PostTrainningSessionRespond
+            {
+                Id = trainingSession.Id,
+                dogId = trainingSession.dogId,
+                DurationMinutes = trainingSession.DurationMinutes,
+                SessionDate = trainingSession.SessionDate,
+                Evaluator = trainingSession.Evaluator,
+                Passed = trainingSession.Passed,
+                PerformanceScore = trainingSession.PerformanceScore,
+                TrainingType = trainingSession.TrainingType
+            };
+
+            return resoult;
+
+        }
 
 
 
@@ -85,6 +104,37 @@ namespace UnitApi9K
             return await trainingSessions.ToListAsync();
         }
 
+        public async Task<IEnumerable<TrainingPagesDto>> GetPageAsync(int page, int pageSize)
+        {
+
+
+            var totalTrainings = await _context.TrainingSessions.CountAsync();
+
+            var resoult = await _context.TrainingSessions.OrderByDescending(t => t.SessionDate)
+                 .Skip((page - 1) * pageSize)
+                 .Take(page)
+                 .Select(d => new TrainingPagesDto
+                 {
+                     Id = d.Id,
+                     DogName = d.dog.Name,
+                     SessionDate = d.SessionDate,
+                     PerformanceScore = d.PerformanceScore,
+
+                     totalTrainings = totalTrainings,
+                     pageSize = pageSize,
+                     currnerPage = page,
+                     totalPages = totalTrainings
+                 }).ToListAsync();
+
+            return  resoult;
+           
+
+
+
+
+        }
+
+
     }
-   
+
 }
