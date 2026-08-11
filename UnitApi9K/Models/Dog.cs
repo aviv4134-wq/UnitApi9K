@@ -31,9 +31,9 @@ namespace UnitApi9K.Models
         [AllowedValues("ExplosiveDetection", "NarcoticsDetection", "Tracking", "Attack", "Search")]
         public string Specialty { get; set; } = string.Empty;
 
-        [AllowedValues("Active", "InTraining", "Retired","")] //לשנות ביצירה אם אין כלום
+        [AllowedValues("Active", "InTraining", "Retired")] //לשנות ביצירה אם אין כלום
 
-        public string Status { get; set; } =  "InTraining";
+        public string Status { get; set; } = string.Empty;
 
 
         public int? HandlerId { get; set; }
