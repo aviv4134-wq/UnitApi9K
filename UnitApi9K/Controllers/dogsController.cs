@@ -38,4 +38,25 @@ public class dogsController : ControllerBase
             return BadRequest("date time must be in the past");
         }
     }
+
+    [HttpGet("search")]
+    public async Task<ActionResult<IEnumerable<DogsFilterRes>>> search([FromQuery] string? specialty = null, [FromQuery]  string? status = null     )
+    {
+        try
+        {
+            return Ok(await _repo.GetDogsByFilter(specialty, status));
+
+
+        }
+        catch (ExceptionSpecieltyNotExists)
+        {
+            return BadRequest("error speciel not exisits in the system");
+        }
+
+        catch (ExceptionStatusNotExists)
+        {
+            return BadRequest("error status not exisits in the system");
+        }
+        
+    }
 }

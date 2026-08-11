@@ -9,6 +9,8 @@ namespace UnitApi9K
 
         public Task<DogDetialsOnly?> GetDogByIdAsync(int dogId);
 
+        public Task<IEnumerable<DogsFilterRes>> GetDogsByFilter(string? specialty, string? status);
+
 
 
     }

@@ -56,6 +56,52 @@ namespace UnitApi9K.Repositores
            return await GetDogByIdAsync(dog.Id);
         }
 
+        public async Task<IEnumerable< DogsFilterRes>> GetDogsByFilter(string? specialty, string? status)
+        {
+            var dogs =  _context.Dogs.AsQueryable();
+            string[] specilies = ["ExplosiveDetection", "NarcoticsDetection", "Tracking", "Attack", "Search"];
+            string[] statuses = ["Active", "InTraining", "Retired"];
+
+            if (status != null)
+            {
+                if (statuses.Contains(status))
+                {
+                    dogs = dogs.Where(d => d.Status == status);
+
+                }
+                else
+                {
+                    throw new ExceptionStatusNotExists();
+                }
+
+            }
+            if (specialty != null)
+            {
+                if (specilies.Contains(specialty))
+                {
+                    dogs = dogs.Where(d => d.Specialty == specialty);
+                }
+                else
+                {
+                    throw new ExceptionSpecieltyNotExists();
+                }
+                
+            }
+            var resoult = dogs.Select(d => new DogsFilterRes
+            {
+                Id = d.Id,
+                Breed = d.Breed,
+                Name = d.Name,
+                Specialty = d.Specialty,
+                Status = d.Status
+            });
+            
+            
+            return await resoult.ToListAsync();
+
+            
+        }
+
 
     }
 }
