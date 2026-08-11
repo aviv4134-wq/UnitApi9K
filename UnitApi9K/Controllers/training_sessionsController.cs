@@ -39,4 +39,10 @@ public class training_sessionsController : ControllerBase
             return BadRequest(" the dog is retierd");
         }
     }
+
+    [HttpGet("detailed")]
+    public async Task<ActionResult<TrainingSessionDetailsDto>> GetTrainingSessionsDeitails()
+    {
+        return Ok(await _repo.GetTrainingSessionDetailsAsync());
+    }
 }

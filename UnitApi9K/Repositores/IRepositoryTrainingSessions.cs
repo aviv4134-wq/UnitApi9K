@@ -8,6 +8,7 @@ namespace UnitApi9K
 
         public Task<PostTrainningSessionRespond> CreateTraininigSessionAsync(PostTrainnigSessionReq newSessionTrainng);
 
+        public Task<IEnumerable<TrainingSessionDetailsDto>> GetTrainingSessionDetailsAsync();
 
     }
 }

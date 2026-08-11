@@ -25,7 +25,7 @@ namespace UnitApi9K
         {
             if (newSessionTrainng.SessionDate > DateTime.UtcNow) throw new ExceptionDateTime();
 
-            var dog  = await _context.Dogs.FirstOrDefaultAsync(d => d.Id == newSessionTrainng.dogId);
+            var dog = await _context.Dogs.FirstOrDefaultAsync(d => d.Id == newSessionTrainng.dogId);
             if (dog == null) throw new ExseptionNotFound();
             if (dog.Status == "Retired") throw new ExseptionDogRetaierd();
 
@@ -56,12 +56,35 @@ namespace UnitApi9K
                 PerformanceScore = newSessionTrainng.PerformanceScore,
                 Passed = passesd,
                 TrainingType = newSessionTrainng.TrainingType,
-                
+
             };
 
             return resoult;
-            
-
         }
+
+
+        public async Task<IEnumerable<TrainingSessionDetailsDto>> GetTrainingSessionDetailsAsync()
+        {
+
+            var trainingSessions = _context.TrainingSessions.Select(t => new TrainingSessionDetailsDto
+            {
+                Id = t.Id,
+                DurationMinutes = t.DurationMinutes,
+                SessionDate = t.SessionDate,
+                Evaluator = t.Evaluator,
+                Passed = t.Passed,
+                TrainingType = t.TrainingType,
+                PerformanceScore = t.PerformanceScore,
+
+                DogSpecialty = t.dog.Specialty,
+                DogName = t.dog.Name,
+                FullNameHandeler = t.dog.Handler.FullName
+
+            });
+
+            return await trainingSessions.ToListAsync();
+        }
+
     }
+   
 }
