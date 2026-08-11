@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using UnitApi9K.Dto;
+using UnitApi9K.excaptions;
 
 namespace UnitApi9K.Controllers;
 
@@ -20,5 +22,20 @@ public class dogsController : ControllerBase
         var dog = await _repo.GetDogByIdAsync(id);
         if (dog == null) return NotFound();
         return Ok(dog);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<DogDetialsOnly>> CreateDog(PostDogReq newDog)
+    {
+        try
+        {
+            var dog = await _repo.CreateDogAsync(newDog);
+
+            return CreatedAtAction(nameof(GetById), new { id = dog.Id }, dog);
+        }
+        catch (ExceptionDateTime ex)
+        {
+            return BadRequest("date time must be in the past");
+        }
     }
 }
